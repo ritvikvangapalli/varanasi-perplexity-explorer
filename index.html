@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varanasi: The Perplexity Chronicle — An S.S. Rajamouli Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Marcellus&family=Yatra+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #080403;
+    --bg-stone: #110705;
+    --bg-card: rgba(22, 11, 8, 0.88);
+    --gold: #d4a34b;
+    --gold-bright: #ffd460;
+    --gold-glow: rgba(255, 193, 7, 0.45);
+    --agni-crimson: #c8230f;
+    --agni-flame: #ff5722;
+    --agni-ember: #ff9100;
+    --kashi-saffron: #f57c00;
+    --ash: #8e837a;
+    --ash-light: #c8bebd;
+    --ganga-deep: #0a1926;
+    --border-gold: rgba(212, 163, 75, 0.35);
+    --border-gold-glow: rgba(255, 179, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Marcellus', serif;
+    background: radial-gradient(ellipse at 50% 0%, #200805 0%, #0c0403 45%, #050202 100%);
+    color: #eedcc8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+
+  /* Ambient Particle Canvas */
+  #emberCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.75;
+  }
+
+  /* Top Vignette & River Ghat Silhouette */
+  .ghat-skyline {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(5,2,2,0.6) 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .wrap {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    z-index: 2;
+  }
+
+  /* Audio Control */
+  .sound-toggle-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: rgba(22, 11, 8, 0.85);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    z-index: 10;
+  }
+  .sound-toggle-btn:hover {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 14px var(--gold-glow);
+  }
+
+  /* Header Section */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 24px;
+  }
+  .banner-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #ffaa55;
+    background: linear-gradient(90deg, transparent, rgba(200, 35, 15, 0.3), transparent);
+    padding: 6px 24px;
+    border-top: 1px solid rgba(255, 170, 85, 0.4);
+    border-bottom: 1px solid rgba(255, 170, 85, 0.4);
+    margin-bottom: 14px;
+    text-shadow: 0 0 10px rgba(255, 120, 40, 0.8);
+  }
+
+  .title-conch {
+    font-size: 18px;
+    color: var(--gold-bright);
+    margin: 0 8px;
+  }
+
+  h1 {
+    margin: 4px 0 10px;
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    background: linear-gradient(180deg, #fff2db 0%, #ffc56e 40%, #d48a27 75%, #884305 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 35px rgba(255, 136, 0, 0.4);
+    line-height: 1.15;
+  }
+
+  .devanagari-subtitle {
+    font-family: 'Yatra One', cursive;
+    color: #ff9100;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(255, 80, 0, 0.6);
+  }
+
+  .sub {
+    color: var(--ash-light);
+    font-size: 15px;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .kashi-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 0;
+    width: 70%;
+    color: var(--gold);
+  }
+  .kashi-divider::before, .kashi-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-gold);
+    box-shadow: 0 0 8px rgba(212, 163, 75, 0.3);
+  }
+  .kashi-divider span {
+    padding: 0 15px;
+    font-size: 20px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 10px var(--gold);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--agni-flame), var(--gold), transparent);
+  }
+  .card:hover {
+    border-color: rgba(255, 179, 0, 0.6);
+    box-shadow: 0 12px 40px rgba(200, 35, 15, 0.2), inset 0 0 25px rgba(0,0,0,0.6);
+  }
+
+  .card-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 163, 75, 0.2);
+    padding-bottom: 10px;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffdeb0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h2::before {
+    content: '🔱';
+    font-size: 16px;
+    filter: drop-shadow(0 0 6px #ff7700);
+  }
+
+  .kanda-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #ffaa55;
+    background: rgba(200, 35, 15, 0.25);
+    border: 1px solid rgba(255, 120, 40, 0.4);
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* Lore/Info Box */
+  .what {
+    background: linear-gradient(135deg, rgba(35, 12, 6, 0.9) 0%, rgba(18, 7, 5, 0.9) 100%);
+    border-left: 3px solid var(--agni-ember);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #dfcdbd;
+    margin: 12px 0 18px;
+    line-height: 1.6;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+  }
+  .what strong {
+    color: var(--gold-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Form Elements */
+  .input-label {
+    display: block;
+    font-size: 12px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  input[type=text] {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Marcellus', serif;
+    font-size: 18px;
+    padding: 14px 18px;
+    background: rgba(8, 3, 2, 0.9);
+    border: 1px solid var(--border-gold);
+    border-radius: 6px;
+    color: #fff6eb;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+  }
+  input[type=text]:focus {
+    border-color: var(--agni-flame);
+    box-shadow: 0 0 18px rgba(255, 87, 34, 0.4), inset 0 2px 8px rgba(0,0,0,0.8);
+  }
+
+  input[type=number] {
+    width: 95px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 8px 10px;
+    background: rgba(10, 4, 3, 0.95);
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    color: var(--gold-bright);
+    outline: none;
+  }
+  input[type=number]:focus {
+    border-color: var(--agni-flame);
+  }
+
+  /* Preset & Action Buttons */
+  .sample-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+
+  button {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 9px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--border-gold);
+    background: linear-gradient(180deg, #24100b 0%, #160805 100%);
+    color: #f5dfc6;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+  }
+  button:hover {
+    border-color: var(--gold-bright);
+    background: linear-gradient(180deg, #381912 0%, #200a06 100%);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(212, 163, 75, 0.35);
+    transform: translateY(-1px);
+  }
+  button:active {
+    transform: translateY(1px);
+  }
+
+  button.main {
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    padding: 14px 30px;
+    border: 1px solid #ff7700;
+    background: linear-gradient(135deg, #c8230f 0%, #d84315 50%, #f57c00 100%);
+    color: #ffffff;
+    font-weight: 900;
+    border-radius: 6px;
+    box-shadow: 0 0 25px rgba(255, 87, 34, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  button.main::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  button.main:hover {
+    box-shadow: 0 0 35px rgba(255, 110, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.6);
+    border-color: #ffd460;
+    transform: translateY(-2px);
+  }
+  button.main:hover::after { opacity: 1; }
+  button:disabled { opacity: .45; cursor: wait; filter: grayscale(50%); transform: none; }
+
+  .status-line {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ash-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .status-line::before {
+    content: '🪔';
+    font-size: 14px;
+    filter: drop-shadow(0 0 4px #ff9100);
+  }
+  .error {
+    color: #ff6b6b;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.4);
+  }
+
+  /* Tables */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-gold);
+    border-radius: 6px;
+    margin-top: 14px;
+    background: rgba(6, 2, 2, 0.85);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(212, 163, 75, 0.15);
+    text-align: left;
+  }
+  th {
+    background: linear-gradient(180deg, #240f09 0%, #160805 100%);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border-bottom: 2px solid var(--border-gold);
+  }
+  tr:hover td {
+    background: rgba(255, 153, 51, 0.04);
+  }
+  td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    color: #ffe6c7;
+    font-size: 13px;
+  }
+
+  .tok {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    background: rgba(200, 35, 15, 0.2);
+    border: 1px solid rgba(255, 106, 0, 0.3);
+    color: #ffd460;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-shadow: 0 0 8px rgba(255, 170, 0, 0.3);
+  }
+
+  /* Cinematic Perplexity Reveal Box */
+  .steps {
+    margin-top: 20px;
+    background: radial-gradient(ellipse at 50% 0%, #290d07 0%, #120604 100%);
+    border: 1px solid var(--agni-flame);
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.25), inset 0 0 15px rgba(0,0,0,0.6);
+    border-radius: 8px;
+    padding: 22px 24px;
+    line-height: 1.9;
+    font-size: 15px;
+    position: relative;
+  }
+  .steps::before {
+    content: 'ॐ';
+    position: absolute;
+    right: 20px;
+    top: 14px;
+    font-size: 34px;
+    color: rgba(255, 153, 0, 0.15);
+    font-family: 'Yatra One', cursive;
+  }
+  .steps b {
+    color: var(--gold-bright);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+
+  .result-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255, 153, 0, 0.35);
+  }
+  .result-label {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: #ff9100;
+    text-transform: uppercase;
+  }
+  .result {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff2db;
+    text-shadow: 0 0 15px #ff5722, 0 0 30px #ff9800;
+  }
+
+  /* Prediction Bars */
+  .prediction-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 36px 140px 1fr 75px;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    background: rgba(14, 6, 4, 0.7);
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 163, 75, 0.15);
+  }
+  .bar-row.top {
+    border-color: rgba(255, 106, 0, 0.5);
+    background: linear-gradient(90deg, rgba(200, 35, 15, 0.25) 0%, rgba(14, 6, 4, 0.7) 100%);
+  }
+  .rank {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: bold;
+  }
+  .bar {
+    height: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(212, 163, 75, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d84315 0%, #ff9800 100%);
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.6);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .top .fill {
+    background: linear-gradient(90deg, #ff2a00 0%, #ffd460 100%);
+    box-shadow: 0 0 14px rgba(255, 212, 96, 0.8);
+  }
+  .pct {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold-bright);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Sim Section */
+  .sim-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(255, 153, 0, 0.2), rgba(200, 35, 15, 0.3));
+    color: #ffc266;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 153, 0, 0.4);
+    vertical-align: middle;
+    margin-left: 8px;
+    text-transform: uppercase;
+  }
+  .sim-rows-container {
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .row-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: rgba(8, 3, 2, 0.7);
+    padding: 8px 12px;
+    border: 1px solid rgba(212, 163, 75, 0.2);
+    border-radius: 4px;
+  }
+  .row-input input[type=text] {
+    width: 140px;
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .btn-remove {
+    background: rgba(180, 20, 10, 0.25);
+    border-color: rgba(255, 60, 40, 0.3);
+    color: #ff9988;
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  .btn-remove:hover {
+    background: rgba(220, 20, 10, 0.5);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 40, 20, 0.5);
+  }
+
+  /* Footer Attribution */
+  .footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-gold);
+    color: var(--ash);
+    font-size: 13px;
+  }
+  .footer-mantra {
+    font-family: 'Yatra One', cursive;
+    font-size: 20px;
+    color: var(--kashi-saffron);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(245, 124, 0, 0.5);
+  }
+
+  @media (max-width: 650px) {
+    .bar-row {
+      grid-template-columns: 28px 90px 1fr 60px;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .wrap { padding: 24px 12px 80px; }
+    .card { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="emberCanvas"></canvas>
+<div class="ghat-skyline"></div>
+
+<div class="wrap">
+  <button id="soundToggle" class="sound-toggle-btn" title="Toggle Temple Ghanta Bells">
+    <span id="soundIcon">🔔</span> <span id="soundLabel">Temple Bells: Active</span>
+  </button>
+
+  <header class="header">
+    <div class="banner-tag">Cinematic Language Chronicle • S.S. Rajamouli Canvas</div>
+    <div class="devanagari-subtitle">॥ काशी विश्वनाथ विजयतेतराम् ॥</div>
+    <h1>VARANASI</h1>
+    <div class="devanagari-subtitle" style="font-size:15px; color:#ffb040; letter-spacing:0.25em;">
+      THE DIVINE PERPLEXITY ORACLE
+    </div>
+    <p class="sub">
+      Witness how the sacred model (DistilGPT-2) weighs every sacred syllable against destiny, transmuting token likelihoods into the grand measure of cosmic surprise: Perplexity.
+    </p>
+    <div class="kashi-divider"><span>🔱 ॐ 🔱</span></div>
+  </header>
+
+  <!-- 1. Real model: perplexity of a sentence -->
+  <div class="card">
+    <div class="card-header-bar">
+      <h2>I. The Sacred Inscription</h2>
+      <span class="kanda-tag">Kāṇḍa I</span>
+    </div>
+    <div class="what">
+      <strong>Agni Parīkṣā of Words:</strong> The model reads your inscription one token at a time along the ghats of time. At each step, it whispers: <em>"Given all that has echoed before, what was the divine probability of this next syllable?"</em>
+    </div>
+
+    <label class="input-label" for="sentence">Chant or Inscription:</label>
+    <input type="text" id="sentence" value="Har Har Mahadev">
+
+    <div class="sample-group">
+      <button class="sample">Har Har Mahadev</button>
+      <button class="sample">The sacred flames of Kashi burn eternal</button>
+      <button class="sample">Bhairava guards the gates of Varanasi</button>
+      <button class="sample">I love Python</button>
+      <button class="sample">Python love I</button>
+      <button class="sample">The capital of France is Paris</button>
+    </div>
+
+    <div>
+      <button class="main" id="runBtn">⚡ Invoke the Oracle</button>
+    </div>
+    <div class="status-line" id="status">The cosmic neural model awakens on your first invocation (downloads once).</div>
+  </div>
+
+  <!-- 2. Real Model Output -->
+  <div class="card" id="realCard" style="display:none">
+    <div class="card-header-bar">
+      <h2>II. Syllable Likelihood & Perplexity</h2>
+      <span class="kanda-tag">Kāṇḍa II</span>
+    </div>
+    <div class="what">
+      <strong>The Alchemy of Surprise:</strong> Perplexity = (1/P₁ × 1/P₂ × … × 1/Pₙ)<sup>1/N</sup>. A rare or chaotic token yields an immense inverse weight (1/P), feeding the flames of perplexity. A lower score signifies harmony and foresight.
+    </div>
+    <div id="realOut"></div>
+  </div>
+
+  <!-- 3. Next Token Predictions -->
+  <div class="card" id="nextCard" style="display:none">
+    <div class="card-header-bar">
+      <h2>III. Divya Dṛṣṭi — The Oracle's Foresight</h2>
+      <span class="kanda-tag">Kāṇḍa III</span>
+    </div>
+    <div class="what">
+      <strong>Gazing into the Sacred Mirror:</strong> The top 8 tokens the neural oracle foresees continuing your inscription across the eternal river.
+    </div>
+    <div id="nextOut"></div>
+  </div>
+
+  <!-- 4. Simulated experiment -->
+  <div class="card">
+    <div class="card-header-bar">
+      <h2>IV. The Sacred Yajna of Chances <span class="sim-tag">Manual Rite</span></h2>
+      <span class="kanda-tag">Kāṇḍa IV</span>
+    </div>
+    <div class="what">
+      <strong>Forge Your Own Destiny:</strong> Sculpt custom probabilities and watch the perplexity scale respond in real time. Try <em>"Equiprobable 1/8"</em>: when all 8 tokens share a probability of 0.125, perplexity locks precisely to 8.
+    </div>
+    <div class="sample-group">
+      <button class="preset" data-p="Har:0.6,Har:0.8,Mahadev:0.4">Kashi Chant (0.6, 0.8, 0.4)</button>
+      <button class="preset" data-p="I:0.5,love:0.8,Python:0.2">I love Python (0.5, 0.8, 0.2)</button>
+      <button class="preset" data-p="t1:0.125,t2:0.125,t3:0.125,t4:0.125,t5:0.125,t6:0.125,t7:0.125,t8:0.125">All 1/8 (Perplexity 8)</button>
+      <button class="preset" data-p="The:0.9,cat:0.9,sat:0.9,quietly:0.01">One Great Surprise (0.01)</button>
+    </div>
+    <div class="sim-rows-container" id="simRows"></div>
+    <button id="addRow">🪔 + Add Syllable</button>
+    <div id="simOut"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-mantra">॥ नमः पार्वती पतये हर हर महादेव ॥</div>
+    <div>A Tribute to the Grand Cinematic Canvas of S. S. Rajamouli & the Timeless Ghats of Kashi</div>
+    <div style="font-size:11px; margin-top:6px; color:#7a6d65;">Powered by Hugging Face Transformers.js (DistilGPT-2 In-Browser Inference)</div>
+  </footer>
+</div>
+
+<!-- Web Audio Synthesizer for Authentic Temple Bells / Ghanta -->
+<script>
+class TempleAudio {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+  ringBell(frequency = 587.33, duration = 2.8) { // D5 note - sacred temple bell resonant frequency
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      
+      // Metallic partials for authentic brass ghanta timbre
+      const partials = [
+        { mult: 1.0, gain: 0.6 },
+        { mult: 2.02, gain: 0.35 },
+        { mult: 3.01, gain: 0.2 },
+        { mult: 4.25, gain: 0.12 },
+        { mult: 5.4, gain: 0.05 }
+      ];
+
+      const masterGain = this.ctx.createGain();
+      masterGain.gain.setValueAtTime(0.3, now);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      masterGain.connect(this.ctx.destination);
+
+      partials.forEach(p => {
+        const osc = this.ctx.createOscillator();
+        const pGain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(frequency * p.mult, now);
+        pGain.gain.setValueAtTime(p.gain, now);
+        pGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.9);
+        osc.connect(pGain);
+        pGain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + duration);
+      });
+    } catch(e) {
+      console.warn("Audio bell init skipped:", e);
+    }
+  }
+  shankhDrone() {
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(146.83, now); // D3
+      osc.frequency.exponentialRampToValueAtTime(164.81, now + 1.2); // swell to E3
+      osc.frequency.exponentialRampToValueAtTime(146.83, now + 2.5);
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(450, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 3.2);
+    } catch(e) {}
+  }
+}
+
+const templeSound = new TempleAudio();
+const soundToggle = document.getElementById("soundToggle");
+const soundIcon = document.getElementById("soundIcon");
+const soundLabel = document.getElementById("soundLabel");
+
+soundToggle.addEventListener("click", () => {
+  templeSound.init();
+  templeSound.enabled = !templeSound.enabled;
+  if (templeSound.enabled) {
+    soundIcon.textContent = "🔔";
+    soundLabel.textContent = "Temple Bells: Active";
+    soundToggle.style.borderColor = "var(--gold-bright)";
+    templeSound.ringBell(587.33, 2.0);
+  } else {
+    soundIcon.textContent = "🔕";
+    soundLabel.textContent = "Temple Bells: Muted";
+    soundToggle.style.borderColor = "var(--border-gold)";
+  }
+});
+</script>
+
+<!-- Ambient Embers & River Diya Canvas -->
+<script>
+(function() {
+  const canvas = document.getElementById("emberCanvas");
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Ember {
+    constructor() {
+      this.reset(true);
+    }
+    reset(initial = false) {
+      this.x = Math.random() * width;
+      this.y = initial ? Math.random() * height : height + 10;
+      this.size = Math.random() * 2.8 + 1;
+      this.speedY = -(Math.random() * 1.2 + 0.4);
+      this.speedX = (Math.random() - 0.45) * 0.8;
+      this.opacity = Math.random() * 0.75 + 0.25;
+      this.fade = Math.random() * 0.004 + 0.002;
+      this.hue = Math.random() < 0.3 ? 45 : (Math.random() < 0.7 ? 25 : 12); // Gold, orange, crimson
+      this.wobble = Math.random() * Math.PI * 2;
+    }
+    update() {
+      this.y += this.speedY;
+      this.wobble += 0.03;
+      this.x += this.speedX + Math.sin(this.wobble) * 0.35;
+      this.opacity -= this.fade;
+      if (this.y < -10 || this.opacity <= 0 || this.x < -10 || this.x > width + 10) {
+        this.reset();
+      }
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${this.opacity})`;
+      ctx.shadowBlur = this.size * 4;
+      ctx.shadowColor = `hsl(${this.hue}, 100%, 50%)`;
+      ctx.fill();
+    }
+  }
+
+  const count = Math.min(65, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+  for (let i = 0; i < count; i++) {
+    particles.push(new Ember());
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+
+<!-- DistilGPT-2 Transformer Inference & Perplexity Logic -->
+<script type="module">
+import { AutoTokenizer, AutoModelForCausalLM, Tensor } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+
+const MODEL_ID = "Xenova/distilgpt2";
+const START_TOKEN_ID = 50256; // GPT-2's <|endoftext|> token, used as start marker
+let tokenizer = null, model = null;
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- Number & Token Formatting ----------
+function fmt(x) {
+  if (x === 0) return "0";
+  if (x >= 0.001 && x < 1e6) return Number(x.toPrecision(4)).toString();
+  return x.toExponential(2);
+}
+function showToken(t) {
+  return t.replace(/ /g, "␣").replace(/\n/g, "↵");
+}
+
+// ---------- The Grand Perplexity Explanation ----------
+function explain(rows) {
+  const N = rows.length;
+  let sumLog = 0;
+  let html = `<div class="table-scroll"><table>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Token (Syllable)</th>
+        <th style="text-align:right;">Probability P</th>
+        <th style="text-align:right;">Inverse Weight (1 / P)</th>
+      </tr>
+    </thead>
+    <tbody>`;
+
+  rows.forEach((r, i) => {
+    sumLog += -Math.log(r.p);
+    html += `<tr>
+      <td style="color:var(--gold); font-family:'Cinzel', serif; font-size:12px;">#${i + 1}</td>
+      <td><span class="tok">${showToken(r.token)}</span></td>
+      <td class="num">${fmt(r.p)}</td>
+      <td class="num">${fmt(1 / r.p)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>`;
+
+  const product = Math.exp(sumLog);
+  const pp = Math.exp(sumLog / N);
+  const shown = rows.slice(0, 8).map(r => fmt(1 / r.p)).join(" × ") + (N > 8 ? " × …" : "");
+
+  html += `<div class="steps">
+    <b>Step 1 (The Sacred Product of Inverses):</b> Multiply all (1/P) values:<br>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:13px; color:#ffd460; margin:4px 0 8px;">${shown} = <b>${fmt(product)}</b></div>
+    <b>Step 2 (The Syllable Count):</b> Total tokens N = <b>${N}</b><br>
+    <b>Step 3 (The Geometric Mean of Agni):</b> Take the N-th root: (${fmt(product)})<sup>1/${N}</sup><br>
+    <div class="result-banner">
+      <div>
+        <div class="result-label">Divine Perplexity</div>
+        <div style="font-size:13px; color:#cfc2b6;">Average uncertainty branching factor</div>
+      </div>
+      <div class="result">${fmt(pp)}</div>
+    </div>
+    <div style="margin-top:10px; font-size:13.5px; color:#eedcc8;">
+      The oracle felt an equivalent uncertainty of choosing between <b>${fmt(pp)}</b> equally probable tokens at every turn.
+    </div>
+  </div>`;
+  return html;
+}
+
+// ---------- Real Model Execution ----------
+async function loadModel() {
+  if (model) return;
+  $("status").innerHTML = `<span style="color:#ffaa55;">Summoning the sacred neural weights from the clouds… (first invocation only)</span>`;
+  tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID);
+  model = await AutoModelForCausalLM.from_pretrained(MODEL_ID, {
+    dtype: "q8",
+    progress_callback: (e) => {
+      if (e.status === "progress" && e.file && e.file.endsWith(".onnx")) {
+        const pct = Math.round(e.progress);
+        $("status").innerHTML = `<span style="color:#ffd460;">Transmuting neural knowledge… ${pct}%</span>`;
+      }
+    },
+  });
+}
+
+function logSoftmaxRow(data, offset, V) {
+  let max = -Infinity;
+  for (let j = 0; j < V; j++) if (data[offset + j] > max) max = data[offset + j];
+  let sum = 0;
+  for (let j = 0; j < V; j++) sum += Math.exp(data[offset + j] - max);
+  const logZ = max + Math.log(sum);
+  return (id) => data[offset + id] - logZ;
+}
+
+async function run() {
+  const text = $("sentence").value;
+  if (!text.trim()) return;
+  $("runBtn").disabled = true;
+  templeSound.ringBell(523.25, 2.5); // C5 note
+
+  try {
+    await loadModel();
+    $("status").innerHTML = `<span style="color:#ff9100;">The Oracle of Kashi is divining token likelihoods…</span>`;
+    templeSound.shankhDrone();
+
+    const ids = [START_TOKEN_ID, ...tokenizer.encode(text)];
+    const n = ids.length;
+    const input_ids = new Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, n]);
+    const attention_mask = new Tensor("int64", new BigInt64Array(n).fill(1n), [1, n]);
+    const { logits } = await model({ input_ids, attention_mask });
+    const V = logits.dims[2];
+    const data = logits.data;
+
+    // Calculate P(token_i | tokens_<i)
+    const rows = [];
+    for (let i = 1; i < n; i++) {
+      const logP = logSoftmaxRow(data, (i - 1) * V, V);
+      rows.push({ token: tokenizer.decode([ids[i]]), p: Math.exp(logP(ids[i])) });
+    }
+
+    $("realOut").innerHTML = `<p style="font-size:13.5px; color:#ffb070; margin-top:4px;">
+      The origin token is initiated from the eternal void (<|endoftext|> marker), awarding every syllable its true contextual probability.
+    </p>` + explain(rows);
+    $("realCard").style.display = "block";
+
+    // Top 8 predictions
+    const lastLogP = logSoftmaxRow(data, (n - 1) * V, V);
+    const probs = [];
+    for (let j = 0; j < V; j++) probs.push([j, Math.exp(lastLogP(j))]);
+    probs.sort((a, b) => b[1] - a[1]);
+    const top = probs.slice(0, 8);
+    const maxP = top[0][1];
+
+    $("nextOut").innerHTML = `<div class="prediction-list">` + top.map(([id, p], k) => `
+      <div class="bar-row ${k === 0 ? "top" : ""}">
+        <span class="rank">#${k + 1}</span>
+        <span><span class="tok">${showToken(tokenizer.decode([id]))}</span></span>
+        <div class="bar"><div class="fill" style="width:${(p / maxP) * 100}%"></div></div>
+        <span class="pct">${(p * 100).toFixed(1)}%</span>
+      </div>`).join("") + `</div>`;
+    $("nextCard").style.display = "block";
+
+    $("status").innerHTML = `<span style="color:#66ff99;">✓ Divination Complete. The cosmic fires have spoken.</span>`;
+  } catch (err) {
+    $("status").innerHTML = `<span class="error">The Oracle could not complete the rite: ${err.message}.</span> Ensure you are running through a local web server (e.g. <code>npx serve</code>, <code>python -m http.server</code>) and have internet access for the ONNX model. Section IV remains fully operational offline.`;
+    console.error(err);
+  }
+  $("runBtn").disabled = false;
+}
+
+$("runBtn").onclick = run;
+document.querySelectorAll(".sample").forEach(b => {
+  b.onclick = () => {
+    $("sentence").value = b.textContent;
+    templeSound.ringBell(659.25, 1.8); // E5 note
+    run();
+  };
+});
+
+// ---------- Simulated Experiment ----------
+function addRow(token = "", p = 0.5) {
+  const div = document.createElement("div");
+  div.className = "row-input";
+  div.innerHTML = `
+    <span style="font-family:'Cinzel', serif; font-size:12px; color:var(--gold);">Syllable:</span>
+    <input type="text" value="${token}" placeholder="syllable">
+    <span style="font-family:'Cinzel', serif; font-size:12px; color:var(--gold);">Prob P:</span>
+    <input type="number" min="0.0001" max="1" step="0.01" value="${p}">
+    <button class="btn-remove">✕ Discard</button>
+  `;
+  div.querySelector(".btn-remove").onclick = () => {
+    div.remove();
+    updateSim();
+    templeSound.ringBell(440.0, 1.0);
+  };
+  div.querySelectorAll("input").forEach(inp => inp.oninput = updateSim);
+  $("simRows").appendChild(div);
+}
+
+function updateSim() {
+  const rows = [...document.querySelectorAll("#simRows .row-input")].map(d => {
+    const [t, p] = d.querySelectorAll("input");
+    return { token: t.value || "?", p: parseFloat(p.value) };
+  });
+  if (rows.length === 0) { $("simOut").innerHTML = ""; return; }
+  if (rows.some(r => !(r.p > 0 && r.p <= 1))) {
+    $("simOut").innerHTML = `<p class="error">Every probability must be greater than 0 and at most 1.0.</p>`;
+    return;
+  }
+  $("simOut").innerHTML = explain(rows);
+}
+
+function loadPreset(str) {
+  $("simRows").innerHTML = "";
+  str.split(",").forEach(pair => {
+    const [t, p] = pair.split(":");
+    addRow(t, parseFloat(p));
+  });
+  updateSim();
+}
+
+document.querySelectorAll(".preset").forEach(b => {
+  b.onclick = () => {
+    templeSound.ringBell(587.33, 1.5);
+    loadPreset(b.dataset.p);
+  };
+});
+
+$("addRow").onclick = () => {
+  addRow("ॐ", 0.5);
+  updateSim();
+  templeSound.ringBell(783.99, 1.6); // G5 note
+};
+
+// Initial preset load
+loadPreset("Har:0.6,Har:0.8,Mahadev:0.4");
+</script>
+</body>
+</html>
